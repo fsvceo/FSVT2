@@ -1,0 +1,64 @@
+/* 1. Fonts & Global Animations
+   Import the Inter font from Google Fonts. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@import 'tailwindcss';
+
+/* Configure Tailwind to use Inter by default + MakeHealthHuman brand tokens.
+   Tailwind v4 reads design tokens from the @theme block. */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, Helvetica, Arial, sans-serif;
+
+  /* MakeHealthHuman — Primary Palette (from Brand Identity Guide v1.0) */
+  --color-forest: #2d5016; /* Deep Forest Green  */
+  --color-forest-deep: #1a3009; /* Dark Forest      */
+  --color-gold: #c9942a; /* Amber / Gold     */
+  --color-charcoal: #2c2c2c; /* Charcoal body    */
+
+  /* MakeHealthHuman — Secondary Palette */
+  --color-cream: #faf6ee; /* Cream            */
+  --color-leaf: #4a7a28; /* Living Leaf      */
+  --color-cream-warm: #fdf8ec; /* Warm Cream       */
+  --color-mint: #f2f7ee; /* Pale Mint        */
+}
+
+/* Typewriter cursor blink */
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* The Gold Medallion — "the spinning logo we are currently using" */
+@keyframes medallion-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-medallion {
+  animation: medallion-spin 22s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-medallion {
+    animation: none;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+}
